@@ -1,101 +1,104 @@
-AI Archery Form & Posture Analysis
+
+# AI Archery Form & Posture Analysis
+
 This project uses computer vision to perform a detailed biomechanical analysis of an archer's form from a video. It automatically detects key phases of the shot, identifies common errors in technique, and provides rich visual feedback with 2D and 3D visualizations.
 
-Features
-Automatic Phase Detection: The model intelligently identifies the "Aiming / Anchor" and "Follow-through" phases of the shot cycle.
+## Features
 
-Comprehensive Biomechanical Analysis:
+### Automatic Phase Detection
+- The model intelligently identifies the "Aiming / Anchor" and "Follow-through" phases of the shot cycle.
 
-Stance & Posture: Measures the archer's stance width and tracks body stability.
+### Comprehensive Biomechanical Analysis
+- Stance & Posture: Measures the archer's stance width and tracks body stability.
+- Draw & Shoulder Alignment: Analyzes the angles of the bow arm and drawing arm to ensure proper form.
+- Anchor Stability: Quantifies the consistency of the anchor point and head position during the critical aiming phase.
+- Release Technique: Detects common post-release errors like a "bow hand jump."
 
-Draw & Shoulder Alignment: Analyzes the angles of the bow arm and drawing arm to ensure proper form.
+### Multi-Format Visual Feedback
+- Annotated Video Clips: Full-length videos with a side-by-side 2D skeleton overlay and a rendered 3D visualization.
+- 2D Posture Diagrams: Summary images of the archer's form at full draw, highlighting key angles and feedback.
+- Adaptive Layout Engine: Automatically adjusts to landscape and portrait videos.
 
-Anchor Stability: Quantifies the consistency of the anchor point and head position during the critical aiming phase.
+## Project Structure
 
-Release Technique: Detects common post-release errors like a "bow hand jump."
-
-Multi-Format Visual Feedback:
-
-Annotated Video Clips: Generates full-length videos with a side-by-side 2D skeleton overlay and a rendered 3D visualization.
-
-2D Posture Diagrams: Creates detailed summary images of the archer's form at the moment of full draw, highlighting key angles and feedback.
-
-Adaptive Layout Engine: The generated reports and diagrams automatically adjust their layout to correctly fit both landscape and portrait video orientations.
-
-Project Structure
-The project is organized into a modular pipeline, with distinct scripts for each stage of the process.
-
+```
 /
-├── input_videos/           # Folder for input videos.
-├── frames/                 # Stores extracted image frames for each video.
-├── keypoints/              # Stores detected pose landmark data in CSV files.
-├── output_videos/          # Contains the final annotated analysis videos.
-├── visual_reports/         # Contains detailed PNG diagrams of the archer's form.
+├── input_videos/             # Folder for input videos.
+├── frames/                   # Stores extracted image frames.
+├── keypoints/                # MediaPipe 3D pose data in CSV format.
+├── output_videos/            # Final annotated analysis videos.
+├── visual_reports/           # PNG diagrams of archer's form.
 │
-├── main.py                 # Script to extract frames from videos.
-├── pose_detection.py       # Script to run MediaPipe Pose and save keypoints.
-├── analysis_and_visualization.py # Script to generate the final analysis videos.
-├── generate_visual_report.py # Script to create the 2D summary diagrams.
-├── generate_summary.py     # Script to create a final quantitative CSV report.
+├── main.py                   # Extract frames from video.
+├── pose_detection.py         # Detect pose keypoints.
+├── analysis_and_visualization.py  # Generate annotated videos.
+├── generate_visual_report.py # Create 2D summary diagrams.
+├── generate_summary.py       # Quantitative summary CSV.
 │
-└── requirements.txt        # Lists all project dependencies.
-└── README.md               # This file.
+├── requirements.txt          # Dependencies list.
+└── README.md                 # Project documentation.
+```
 
-Setup and Installation
-To run this project, you will need Python 3.8 or newer.
+## Setup and Installation
 
-1. Create a Virtual Environment:
-It is highly recommended to use a virtual environment to manage dependencies.
-
-# Create the virtual environment
+### 1. Create a Virtual Environment
+```bash
 python -m venv venv
+```
 
-# Activate the environment
-# On Windows:
-.\venv\Scripts\activate
-# On macOS/Linux:
+### 2. Activate the Environment
+- On Windows:
+```bash
+.env\Scriptsctivate
+```
+
+- On macOS/Linux:
+```bash
 source venv/bin/activate
+```
 
-2. Install Dependencies:
-Install all required libraries using the requirements.txt file.
-
+### 3. Install Dependencies
+```bash
 pip install -r requirements.txt
+```
 
-How to Run the Full Pipeline
-The scripts must be run in the following order to process the videos and generate all outputs.
+## How to Run the Full Pipeline
 
-1. Extract Frames:
-This reads videos from input_videos/ and saves them as image frames in the frames/ directory.
+Run the scripts in the following order:
 
+### 1. Extract Frames
+```bash
 python main.py
+```
 
-2. Detect Pose Landmarks:
-This analyzes the frames, detects the pose using MediaPipe, and saves the 3D keypoint data to the keypoints/ directory.
-
+### 2. Detect Pose Landmarks
+```bash
 python pose_detection.py
+```
 
-3. Generate Analysis Videos:
-This creates the final side-by-side videos with 2D overlays and 3D visualizations, saving them to output_videos/.
-
+### 3. Generate Analysis Videos
+```bash
 python analysis_and_visualization.py
+```
 
-4. Generate Visual Reports:
-This creates the detailed PNG diagrams for the "full draw" moment of each shot, saving them to visual_reports/.
-
+### 4. Generate Visual Reports
+```bash
 python generate_visual_report.py
+```
 
-5. Generate Final Summary:
-This creates a single summary_report.csv file with a quantitative breakdown of the analysis for all videos.
-
+### 5. Generate Final Summary
+```bash
 python generate_summary.py
+```
 
-Technologies Used
-Python
+## Technologies Used
 
-OpenCV: For all video and image processing.
+- Python
+- OpenCV – Video and image processing
+- MediaPipe – 3D pose estimation
+- Pandas – Data manipulation and analysis
+- Matplotlib – 2D and 3D visualizations
 
-MediaPipe: For 3D pose estimation.
+## Contact
 
-Pandas: For data manipulation and analysis.
-
-Matplotlib: For generating the 3D visualizations.
+For feedback or questions, reach out to the developer.
