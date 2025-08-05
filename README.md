@@ -99,6 +99,3 @@ python generate_summary.py
 - Pandas – Data manipulation and analysis
 - Matplotlib – 2D and 3D visualizations
 
-## Contact
-
-For feedback or questions, reach out to the developer.
